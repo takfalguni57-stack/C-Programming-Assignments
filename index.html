@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C Programming Lab — Falguni Tak</title>
+<link rel="stylesheet" href="css/style (2).css">
+</head>
+<body>
+
+<div class="top">
+  <strong>💻 C Programming Lab Desktop</strong>
+  <span>Falguni Tak · BCA Semester 1 · Dezyne École College · 2026–2029 · <a href="https://github.com/takfalguni57-stack" target="_blank" rel="noopener">GitHub</a></span>
+</div>
+
+<div id="desk">
+  <header>
+    <h1>C Programming Practical File</h1>
+    <p>20 programs · click any file to view its code and sample output</p>
+  </header>
+</div>
+
+<section id="win" aria-live="polite">
+  <div class="title">
+    <button type="button" onclick="closeWin()" title="Close">✕</button>
+    <span id="w-file">program.c</span>
+    <button type="button" onclick="stepWin(-1)" title="Previous">‹</button>
+    <button type="button" onclick="stepWin(1)" title="Next">›</button>
+  </div>
+  <div class="in">
+    <div class="head">
+      <h2><span id="w-num">#01</span> <span id="w-title" style="color:#17252a">Title</span></h2>
+      <p id="w-q">Question description</p>
+    </div>
+    <div class="grid">
+      <section class="box">
+        <div class="bar"><span id="w-bar-file">program.c</span></div>
+        <pre id="output">Loading program code...</pre>
+      </section>
+      <section class="box">
+        <div class="bar"><span>sample run</span></div>
+        <div class="term" id="result">Select a program to view its sample output.</div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<nav aria-label="Taskbar" id="taskbar"></nav>
+
+<script>
+const programs = [
+  {
+    title: "Student marks",
+    file: "programs/Assignment 1(Q.17)/assignment 1 (Q.17).c",
+    question: "Write a program to calculate student marks, total marks, percentage and division.",
+    sample: `Enter student details --\nEnter student name -- Falguni\n\nEnter Marks Details --\nC Programming -- 80\nComputer Fundamentals -- 75\nOperating System -- 85\n\nStudent Details are --\n\nStudent Name -- Falguni\nTotal Marks -- 240 / 300\nPercentage -- 80.00 %\nDivision -- First division`
+  },
+  {
+    title: "Digit counter",
+    file: "programs/Assignment 2 (Q.19)/assignment 2 (Q.19).c",
+    question: "Write a program to check whether a number is a one-digit, two-digit or three-digit number.",
+    sample: `Enter a number -- 25\n\nNumber 25 is two digit number.`
+  },
+  {
+    title: "TV discount",
+    file: "programs/Assignment 3 (Q.22)/Question22.c",
+    question: "Write a menu-driven program to calculate the discount and net price of a television.",
+    sample: `Television Price Calculator...\n\n1. Color Television\n2. Black & White Television\n3. Exit\n\nColor Television...\n1. 24" Television\n2. 32" Television\n\nEnter Television Amount -- 20000\n\nTelevision Price -- 20000.00\nDiscount Amount -- 2000.00\nTelevision Net Amount -- 18000.00`
+  },
+  {
+    title: "Palindrome",
+    file: "programs/Assignment 4(Q.27)/Assignment 4 (Q.27).c",
+    question: "Write a program to check whether a number is a palindrome or not.",
+    sample: `Palindrome Number Checker --\n\nEnter a Number -- 121\n\nNumber 121 is a palindrome Number.`
+  },
+  {
+    title: "Prime check",
+    file: "programs/Assignment 5(Q.28)/Assignment 5(Q.28).c",
+    question: "Write a program to check whether a number is prime or not.",
+    sample: `Enter a Number - 7\n\nNumber 7 is Prime Number.`
+  },
+  {
+    title: "Armstrong limit",
+    file: "programs/Assignment 6 (Q.29)/Assignment6.c",
+    question: "Write a program to display all Armstrong numbers within a given limit.",
+    sample: `Enter a Limit -- 500\n\nAll Armstrong Between Limit are --\n\n1 153 370 371 407`
+  },
+  {
+    title: "Diamond pattern",
+    file: "programs/Assignment 7 (Q.32)/Assignment 7 (Q .32).c",
+    question: "Write a program to print a diamond pattern using the character X.",
+    sample: `Enter a Limit -- 3\n\nDiamond Pattern --\n\n   X\n  X X\n X X X\n  X X\n   X`
+  },
+  {
+    title: "Decimal to binary",
+    file: "programs/Assignment 8 (Q.34)/Assignment 8 (Q.34).c",
+    question: "Write a program to convert a decimal number into binary.",
+    sample: `Enter a number for find binary -- 10\n\nValue of N is -- 10\n\nBinary of 10 is -- 1010`
+  },
+  {
+    title: "First & second max",
+    file: "programs/Assignment 9(Q.35)/assignmnet 9.c",
+    question: "Write a program to find the first and second maximum elements in an array.",
+    sample: `Array Element are --\n44 55 33 22 45 8 2 23 1 4\n\nFirst and Second Max Element are --\nFirst Max -- 55\nSecond Max -- 45`
+  },
+  {
+    title: "Array search",
+    file: "programs/Assignment 10(Q.37)/Untitled1.c",
+    question: "Write a menu-driven program to perform Linear Search and Binary Search on an array.",
+    sample: `Searching Module ...\n\n1. Linear Search\n2. Binary Search\n3. Exit\n\nSelect an option to continue.\n\nNote: The original Binary Search function is incomplete.`
+  },
+  {
+    title: "Insert in array",
+    file: "programs/Assignment 11(Q.38)/aasignmnet 11.c",
+    question: "Write a program to insert a new element at a specified position in an array.",
+    sample: `Array Element are --\n1 2 3 4 5 6 7 8 9 10\n\nEnter NEW Element data-- 99\nEnter position for insert new element-- 3\n\nAfter insert new element, Array Elements--\n1 2 3 99 4 5 6 7 8 9 10`
+  },
+  {
+    title: "Array sorting",
+    file: "programs/Assignment 12(Q.41)/sorting.c",
+    question: "Write a menu-driven program to sort array elements using Selection Sort and Bubble Sort.",
+    sample: `1. Selection Sort\n2. Bubble Sort\n3. Exit\n\nEnter 10 elements:\n45 12 34 8 23 56 10 5 90 1\n\nSorted Array:\n1 5 8 10 12 23 34 45 56 90`
+  },
+  {
+    title: "Unique & prime",
+    file: "programs/Assignment 13Q.42)/Assignment 13(Q.42).c",
+    question: "Write a program to display unique and prime elements of an array.",
+    sample: `Enter unique array elements --\n1 2 3 4 5 6 7 8 9 10\n\nUnique array elements are --\n1 2 3 4 5 6 7 8 9 10\n\nPrime array elements are --\n2 3 5 7`
+  },
+  {
+    title: "Digit substrings",
+    file: "programs/Assignment 14(Q.43)/assignment (Q.43).c",
+    question: "Write a program to display all consecutive digit substrings of a given number.",
+    sample: `Enter a number--- 123\n\nSeries of number is --\n1 12 123 2 23 3\n\nNote: The original C file needs correction before execution.`
+  },
+  {
+    title: "Matrix multiply",
+    file: "programs/Assignment 15(Q.51)/Untitled1.c",
+    question: "Write a program to multiply two matrices.",
+    sample: `First Matrix:\n1 2\n3 4\n\nSecond Matrix:\n5 6\n7 8\n\nAfter Multiplication--\n19 22\n43 50`
+  },
+  {
+    title: "Row sums",
+    file: "programs/Assignment 16(Q.47)/Untitled1.c",
+    question: "Write a program to calculate the sum of each row of a matrix.",
+    sample: `Matrix:\n    1 2 3\n    4 5 6\n    7 8 9\n\nMatrix with sum of rows Elements:\n    1 2 3 = 6\n    4 5 6 = 15\n    7 8 9 = 24`
+  },
+  {
+    title: "Column sums",
+    file: "programs/Assignment 17(Q.48)/Untitled1.c",
+    question: "Write a program to calculate the sum of each column of a matrix.",
+    sample: `Matrix:\n1 2 3\n4 5 6\n7 8 9\n\nColumn Sums:\n12 15 18`
+  },
+  {
+    title: "String substrings",
+    file: "programs/Assignment 18(Q.54)/Untitled1.c",
+    question: "Write a program to display all possible substrings of a given string.",
+    sample: `Enter a string -- ABC\n\nSeries of string is --\nA AB ABC B BC C`
+  },
+  {
+    title: "Reverse cubes",
+    file: "programs/Assignment 19 (Q.61)/Untitled1.c",
+    question: "Write a program to print the reverse of cubes of natural numbers.",
+    sample: `Enter a Limit--- 5\n\nSeries is ---\n1 8 72 46 521`
+  },
+  {
+    title: "Fibonacci series",
+    file: "programs/Assignment 20(Q.62)/Untitled1.c",
+    question: "Write a program to print the Fibonacci series up to the entered limit.",
+    sample: `Enter a limit--- 7\n\nFibonacci series are --\n0 1 1 2 3 5 8 13`
+  }
+];
+
+let current = -1;
+const desk = document.getElementById("desk");
+const win = document.getElementById("win");
+const taskbar = document.getElementById("taskbar");
+
+// Build Desktop Icons & Taskbar Buttons
+programs.forEach((p, i) => {
+  const num = i + 1;
+  const pad = String(num).padStart(2, "0");
+
+  const ic = document.createElement("button");
+  ic.type = "button";
+  ic.className = "ic";
+  ic.innerHTML = `<b>${num}</b>${p.title}`;
+  ic.onclick = () => loadFile(i);
+  desk.appendChild(ic);
+
+  const navBtn = document.createElement("button");
+  navBtn.type = "button";
+  navBtn.textContent = pad;
+  navBtn.title = p.title;
+  navBtn.onclick = () => loadFile(i);
+  taskbar.appendChild(navBtn);
+});
+
+function loadFile(index) {
+  const p = programs[index];
+  if (!p) return;
+  current = index;
+
+  const pad = String(index + 1).padStart(2, "0");
+  const shortName = p.file.split("/").pop();
+
+  document.getElementById("w-file").textContent = shortName;
+  document.getElementById("w-bar-file").textContent = shortName;
+  document.getElementById("w-num").textContent = `#${pad}`;
+  document.getElementById("w-title").textContent = p.title;
+  document.getElementById("w-q").textContent = p.question;
+  document.getElementById("result").textContent = p.sample;
+
+  const out = document.getElementById("output");
+  out.textContent = "Loading program...";
+
+  desk.style.display = "none";
+  win.style.display = "flex";
+
+  // Update taskbar active state
+  const buttons = taskbar.querySelectorAll("button");
+  buttons.forEach((b, i) => b.setAttribute("aria-current", i === index ? "true" : "false"));
+
+  // Fetch C source file
+  fetch(p.file)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("Program file not found! Please check the file path:\n" + p.file);
+      }
+      return response.text();
+    })
+    .then(data => {
+      out.textContent = data;
+    })
+    .catch(err => {
+      out.textContent = err.message;
+    });
+}
+
+function closeWin() {
+  win.style.display = "none";
+  desk.style.display = "grid";
+  current = -1;
+  taskbar.querySelectorAll("button").forEach(b => b.removeAttribute("aria-current"));
+}
+
+function stepWin(dir) {
+  if (current === -1) return;
+  const next = (current + dir + programs.length) % programs.length;
+  loadFile(next);
+}
+</script>
+</body>
+</html>
